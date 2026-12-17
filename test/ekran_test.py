@@ -104,6 +104,10 @@ def main():
         assert 'Saatleri girince' in metin('#k-onizleme')
         assert sayfa.input_value('#k-bas') == '2026-12-18', 'başlangıç yarın olmalı'
         assert sayfa.locator('#diyalog-zemin').is_hidden(), 'yeni kurulumda Yenilikler açılmaz'
+        sayfa.wait_for_timeout(400)
+        g = sayfa.evaluate("[document.querySelector('#k-hedef').getBoundingClientRect().width, document.querySelector('#k-sure').getBoundingClientRect().width]")
+        assert abs(g[0] - g[1]) < 1, f'saat kutusu sütunu doldurmalı: {g}'
+        assert sayfa.locator('.saat-kutu.saat-bos').count() == 3, 'boş saat kutularında "Saat seç" yazmalı'
         resim('kurulum-bos', tam=False)
 
         # Eksik bilgiyle kaydetme denemesi
@@ -112,6 +116,7 @@ def main():
 
         sayfa.fill('#k-yat', '02:00')
         sayfa.fill('#k-kalk', '10:00')
+        assert sayfa.locator('.saat-kutu.saat-bos').count() == 1
         assert sayfa.input_value('#k-sure') == '480', 'süre şimdiki süreye göre önerilmeli'
         sayfa.fill('#k-hedef', '06:00')
         sayfa.select_option('#k-sure', '420')

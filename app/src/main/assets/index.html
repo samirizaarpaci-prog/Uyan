@@ -247,16 +247,16 @@ fieldset.kart{border:1px solid var(--cizgi);min-width:0}
 fieldset.kart + fieldset.kart{margin-top:12px}
 legend{float:left;width:100%;font-size:13px;font-weight:700;color:var(--yazi2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
 legend + *{clear:left}
-.iki-sutun{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.iki-sutun{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
 .alan{display:flex;flex-direction:column;gap:6px;min-width:0}
 .alan > span{font-size:14px;color:var(--yazi2);font-weight:600}
 .alan input,.alan select{width:100%;min-height:50px;padding:0 12px;border-radius:14px;border:1.5px solid var(--cizgi2);background:var(--yuzey2);font-size:19px;font-weight:650;font-variant-numeric:tabular-nums}
 .alan select{font-size:16px}
 /* Boş saat kutusunda (Android'de içi boş görünür) "Saat seç" yazar. */
 .saat-kutu{position:relative;display:block}
-.saat-kutu.bos::after{content:"Saat seç";position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:16px;font-weight:600;color:var(--yazi3);pointer-events:none}
-.saat-kutu.bos input:not(:focus){color:transparent}
-.saat-kutu.bos:focus-within::after{display:none}
+.saat-kutu.saat-bos::after{content:"Saat seç";position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:16px;font-weight:600;color:var(--yazi3);pointer-events:none}
+.saat-kutu.saat-bos input:not(:focus)::-webkit-datetime-edit{color:transparent}
+.saat-kutu.saat-bos:focus-within::after{display:none}
 .alan input:focus,.alan select:focus{outline:none;border-color:var(--vurgu)}
 .alan-not{font-size:13px;color:var(--dikkat);margin-top:10px}
 .hiz-secim{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -814,7 +814,7 @@ function formOku() {
 function onizle() {
   const kutu = $('#k-onizleme');
   if (!kutu) return;
-  for (const g of document.querySelectorAll('#kurulum-form .saat-kutu')) g.classList.toggle('bos', !g.querySelector('input').value);
+  for (const g of document.querySelectorAll('#kurulum-form .saat-kutu')) g.classList.toggle('saat-bos', !g.querySelector('input').value);
   const p = formOku();
   $('#k-ozel').hidden = p.hiz !== 'ozel';
   // Uyku süresi seçilmediyse şimdiki süreye yakın bir değer önerilir.
