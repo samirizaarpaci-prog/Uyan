@@ -1,0 +1,57 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Sürüm adı elle artırılır ve uygulamadaki "Yenilikler" listesinin en üstündeki sürümle aynı olmalıdır.
+// Sürüm kodu GitHub'daki derleme sırasından gelir (-PsurumKodu=…): her yeni paket bir öncekinden büyük olur,
+// böylece telefondaki uygulama silinmeden güncellenir.
+def surumAdi = '1.0.1'
+def surumKodu = (project.findProperty('surumKodu') ?: '1').toString().toInteger()
+
+android {
+    namespace = 'com.sraatolye.uyan'
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = 'com.sraatolye.uyan'
+        minSdk = 26
+        targetSdk = 36
+        versionCode = surumKodu
+        versionName = surumAdi
+    }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
+    // Deneme APK'ları hep aynı anahtarla imzalanır: yeni sürüm eskisinin üstüne kurulur, kayıtlar silinmez.
+    signingConfigs {
+        deneme {
+            storeFile = rootProject.file('keys/deneme-anahtari.p12')
+            storePassword = 'uyan-deneme'
+            keyAlias = 'uyan'
+            keyPassword = 'uyan-deneme'
+            storeType = 'pkcs12'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled = false
+            signingConfig = signingConfigs.deneme
+        }
+        debug {
+            signingConfig = signingConfigs.deneme
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
+}

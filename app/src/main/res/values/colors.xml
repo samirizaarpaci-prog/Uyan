@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sayfanın Gündüz zemin rengiyle aynı: açılışta ve sistem çubuklarının arkasında görünür. -->
+    <color name="zemin">#F3F4F8</color>
+    <!-- Alarm ekranının zemini (gece mavisi). -->
+    <color name="alarm_zemin">#0B1022</color>
+</resources>

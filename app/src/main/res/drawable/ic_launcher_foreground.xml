@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Uyan simgesi: ufuktan doğan güneş. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFB45F" android:pathData="M40,63A14,14 0,0 1,68 63Z" />
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFB45F" android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M54,44V38M63.5,46.5L66.5,41.3M44.5,46.5L41.5,41.3M70.5,53.5L75.7,50.5M37.5,53.5L32.3,50.5" />
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFB45F" android:strokeWidth="3"
+        android:strokeLineCap="round" android:pathData="M29,63H79" />
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFB45F" android:strokeAlpha="0.55" android:strokeWidth="3"
+        android:strokeLineCap="round" android:pathData="M39,71H69" />
+</vector>
