@@ -1,0 +1,15 @@
+APK: out/Uyan-1.0.1-deneme.apk
+Performing Streamed Install
+Success
+Tam ekran izni: Uid mode: USE_FULL_SCREEN_INTENT: allow
+Kalkış alarmı kuruldu: evet (2)
+Alarm ekranı açıldı: evet
+Alarm bildirimi: evet
+Ertelendi bildirimi: evet
+Ertelenen alarm kuruldu: evet (2 → 3)
+Kalktım sonrası alarm sustu: evet
+Erteleme iptal edildi: evet (2)
+Çökme: yok
+Sayfa hatası: yok
+Web hatası: yok
+Sonuç: GEÇTİ

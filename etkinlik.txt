@@ -1,0 +1,2 @@
+    topResumedActivity=ActivityRecord{a43a208 u0 com.sraatolye.uyan/.AlarmEkrani t9}
+  ResumedActivity: ActivityRecord{a43a208 u0 com.sraatolye.uyan/.AlarmEkrani t9}

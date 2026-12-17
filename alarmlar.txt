@@ -1,0 +1,53 @@
+349-      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=-1, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=1, android:broadcast.flags=8}]
+350-    RTC_WAKEUP #35: Alarm{2744b79 type 0 origWhen 1797552000000 whenElapsed 22077285 com.sraatolye.uyan}
+351:      tag=*walarm*:com.sraatolye.uyan.CAL
+352-      type=RTC_WAKEUP origWhen=2026-12-18 00:00:00.000 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x5
+353-      policyWhenElapsed: requester=+6h6m26s793ms app_standby=-3s829ms device_idle=-- battery_saver=-3s829ms tare=-3s829ms
+354-      whenElapsed=+6h6m26s793ms maxWhenElapsed=+6h6m26s793ms
+355-      operation=PendingIntent{31930be: PendingIntentRecord{f87d51f com.sraatolye.uyan broadcastIntent}}
+356-      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+357-    ELAPSED_WAKEUP #36: Alarm{4bf606c type 2 origWhen 43234026 whenElapsed 43234026 com.google.android.networkstack}
+358-      tag=*walarm*:DhcpClient.wlan0.RENEW
+359-      type=ELAPSED_WAKEUP origWhen=+11h59m3s534ms window=0 exactAllowReason=listener repeatInterval=0 count=0 flags=0x9
+360-      policyWhenElapsed: requester=+11h59m3s534ms app_standby=-56s448ms device_idle=-- battery_saver=-- tare=-56s448ms
+361-      whenElapsed=+11h59m3s534ms maxWhenElapsed=+11h59m3s534ms
+362-      listener=android.os.BinderProxy@4652635
+363-      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+364-    ELAPSED #37: Alarm{2b39aca type 3 origWhen 43262577 whenElapsed 43262577 com.google.android.gms}
+365-      tag=*alarm*:com.google.android.gms.common.download.START
+--
+381-      operation=PendingIntent{130e6ed: PendingIntentRecord{7cb922 com.google.android.gms/com.google.android.gms.location_base broadcastIntent}}
+382-    RTC_WAKEUP #40: Alarm{7cf5fb3 type 0 origWhen 1797582600000 whenElapsed 52677285 com.sraatolye.uyan}
+383:      tag=*walarm*:com.sraatolye.uyan.CAL
+384-      type=RTC_WAKEUP origWhen=2026-12-18 08:30:00.000 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x3
+385-      policyWhenElapsed: requester=+14h36m26s793ms app_standby=-3s857ms device_idle=-- battery_saver=-- tare=-3s857ms
+386-      whenElapsed=+14h36m26s793ms maxWhenElapsed=+14h36m26s793ms
+387-      Alarm clock:
+388-        triggerTime=2026-12-18 08:30:00.000
+389-        showIntent=PendingIntent{9e67970: PendingIntentRecord{cc204e9 com.sraatolye.uyan startActivity}}
+390-      operation=PendingIntent{151456e: PendingIntentRecord{3d6440f com.sraatolye.uyan broadcastIntent}}
+391-      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=301, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+392-    ELAPSED #41: Alarm{d91bc9c type 3 origWhen 64834714 whenElapsed 64834714 android}
+393-      tag=*alarm*:com.android.server.timedetector.NetworkTimeUpdateService.action.POLL
+394-      type=ELAPSED origWhen=+17h59m4s222ms window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x8
+395-      policyWhenElapsed: requester=+17h59m4s222ms app_standby=-55s777ms device_idle=-- battery_saver=-- tare=-55s777ms
+396-      whenElapsed=+17h59m4s222ms maxWhenElapsed=+18h59m4s222ms
+397-      operation=PendingIntent{b2d06a5: PendingIntentRecord{2d04a7a android broadcastIntent}}
+--
+568-  
+569-  Next wake from idle: Alarm{7cf5fb3 type 0 origWhen 1797582600000 whenElapsed 52677285 com.sraatolye.uyan}
+570:    tag=*walarm*:com.sraatolye.uyan.CAL
+571-    type=RTC_WAKEUP origWhen=2026-12-18 08:30:00.000 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x3
+572-    policyWhenElapsed: requester=+14h36m26s793ms app_standby=-3s857ms device_idle=-- battery_saver=-- tare=-3s857ms
+573-    whenElapsed=+14h36m26s793ms maxWhenElapsed=+14h36m26s793ms
+574-    Alarm clock:
+575-      triggerTime=2026-12-18 08:30:00.000
+576-      showIntent=PendingIntent{9e67970: PendingIntentRecord{cc204e9 com.sraatolye.uyan startActivity}}
+577-    operation=PendingIntent{151456e: PendingIntentRecord{3d6440f com.sraatolye.uyan broadcastIntent}}
+578-    idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=301, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+579-  
+580-  Past-due non-wakeup alarms: (none)
+581-    Number of delayed alarms: 0, total delay time: 0
+582-    Max delay time: 0, max non-interactive time: 0
+583-  
+584-  Broadcast ref count: 0

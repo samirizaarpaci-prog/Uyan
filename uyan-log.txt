@@ -1,0 +1,3 @@
+--------- beginning of main
+12-17 17:53:38.292  3522  3522 I Uyan    : Deneme alarmı çaldı
+12-17 17:54:04.558  3522  3522 I Uyan    : Deneme alarmı çaldı
