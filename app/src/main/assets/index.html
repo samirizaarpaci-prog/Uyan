@@ -252,6 +252,11 @@ legend + *{clear:left}
 .alan > span{font-size:14px;color:var(--yazi2);font-weight:600}
 .alan input,.alan select{width:100%;min-height:50px;padding:0 12px;border-radius:14px;border:1.5px solid var(--cizgi2);background:var(--yuzey2);font-size:19px;font-weight:650;font-variant-numeric:tabular-nums}
 .alan select{font-size:16px}
+/* Boş saat kutusunda (Android'de içi boş görünür) "Saat seç" yazar. */
+.saat-kutu{position:relative;display:block}
+.saat-kutu.bos::after{content:"Saat seç";position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:16px;font-weight:600;color:var(--yazi3);pointer-events:none}
+.saat-kutu.bos input:not(:focus){color:transparent}
+.saat-kutu.bos:focus-within::after{display:none}
 .alan input:focus,.alan select:focus{outline:none;border-color:var(--vurgu)}
 .alan-not{font-size:13px;color:var(--dikkat);margin-top:10px}
 .hiz-secim{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -763,11 +768,11 @@ function kurulumAc() {
     (notYazi ? '<p class="katman-not">' + esc(notYazi) + '</p>' : '<p class="katman-not">Şu anki düzenini ve hedefini gir. Uyan aradaki yolu adımlara böler.</p>') +
     '<form id="kurulum-form" novalidate>' +
       '<fieldset class="kart"><legend>Şu anki düzenin</legend><div class="iki-sutun">' +
-        '<label class="alan"><span>Genelde kaçta yatıyorsun?</span><input type="time" id="k-yat" value="' + saatDeger(on.yat) + '"></label>' +
-        '<label class="alan"><span>Kaçta kalkıyorsun?</span><input type="time" id="k-kalk" value="' + saatDeger(on.kalk) + '"></label>' +
+        '<label class="alan"><span>Genelde kaçta yatıyorsun?</span><span class="saat-kutu"><input type="time" id="k-yat" value="' + saatDeger(on.yat) + '"></span></label>' +
+        '<label class="alan"><span>Kaçta kalkıyorsun?</span><span class="saat-kutu"><input type="time" id="k-kalk" value="' + saatDeger(on.kalk) + '"></span></label>' +
       '</div></fieldset>' +
       '<fieldset class="kart"><legend>Hedefin</legend><div class="iki-sutun">' +
-        '<label class="alan"><span>Kaçta kalkmak istiyorsun?</span><input type="time" id="k-hedef" value="' + saatDeger(on.hedef) + '"></label>' +
+        '<label class="alan"><span>Kaçta kalkmak istiyorsun?</span><span class="saat-kutu"><input type="time" id="k-hedef" value="' + saatDeger(on.hedef) + '"></span></label>' +
         '<label class="alan"><span>Kaç saat uyumak istiyorsun?</span><select id="k-sure">' + secenek(on.sure, sureler, U.sureYazi) + '</select></label>' +
       '</div><p class="alan-not" id="k-sure-not" hidden></p></fieldset>' +
       '<fieldset class="kart"><legend>Hız</legend><div class="hiz-secim">' +
@@ -809,6 +814,7 @@ function formOku() {
 function onizle() {
   const kutu = $('#k-onizleme');
   if (!kutu) return;
+  for (const g of document.querySelectorAll('#kurulum-form .saat-kutu')) g.classList.toggle('bos', !g.querySelector('input').value);
   const p = formOku();
   $('#k-ozel').hidden = p.hiz !== 'ozel';
   // Uyku süresi seçilmediyse şimdiki süreye yakın bir değer önerilir.

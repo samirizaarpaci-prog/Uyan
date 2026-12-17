@@ -103,7 +103,9 @@ else
 fi
 
 # 7) Çökme ve sayfa hataları
-adb logcat -d -b crash > ekran/cokme.txt
+# Yalnızca Uyan'ın çökmeleri sayılır (emülatördeki başka uygulamalarınki değil).
+adb logcat -d -b crash > ekran/cokme-hepsi.txt
+grep -E -A30 "Process: com\.sraatolye\.uyan|>>> com\.sraatolye\.uyan|Cmdline: com\.sraatolye\.uyan" ekran/cokme-hepsi.txt > ekran/cokme.txt
 if [ -s ekran/cokme.txt ]; then yaz "ÇÖKME VAR"; hata=1; else yaz "Çökme: yok"; fi
 adb logcat -d -s UyanSayfa:V Uyan:V > ekran/uyan-log.txt
 if grep -q "ERROR:" ekran/uyan-log.txt; then yaz "Sayfa hatası: VAR"; hata=1; else yaz "Sayfa hatası: yok"; fi
