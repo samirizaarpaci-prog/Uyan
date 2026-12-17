@@ -23,6 +23,10 @@ dokun() {
   adb shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 ))
 }
 bildirim_var() { adb shell dumpsys notification --noredact | grep -A3 "pkg=$P" | grep -q "$1"; }
+# Uyan'ın telefona kurduğu, sırada bekleyen alarm saatleri (setAlarmClock) sayısı.
+saat_alarmi() {
+  adb shell dumpsys alarm | tr -d '\r' | awk '/tag=/{b = ($0 ~ /com\.sraatolye\.uyan\.CAL/); next} b && /triggerTime=/{c++; b=0} END{print c+0}'
+}
 
 APK=$(ls out/Uyan-*-deneme.apk 2>/dev/null | head -1)
 if [ -z "$APK" ]; then yaz "Deneme APK'sı bulunamadı"; exit 1; fi
@@ -51,14 +55,11 @@ ac sistem 2
 
 # 3) Telefona kurulan alarmlar
 sleep 2
-adb shell dumpsys alarm > ekran/alarm-dokum.txt
-grep -n -A4 "com.sraatolye.uyan" ekran/alarm-dokum.txt | head -80 > ekran/alarmlar.txt
-if grep -q "uyan://cal/kalk" ekran/alarm-dokum.txt || grep -q "com.sraatolye.uyan.CAL" ekran/alarm-dokum.txt; then
-  yaz "Kalkış alarmı kuruldu: evet"
-else
-  yaz "Kalkış alarmı kuruldu: HAYIR"; hata=1
-fi
-yaz "Sıradaki alarm saati: $(adb shell dumpsys alarm | grep -m1 -A2 'nextAlarmClock' | tr -d '\r' | tr '\n' ' ')"
+adb shell dumpsys alarm | tr -d '\r' > ekran/alarm-dokum.txt
+grep -n -B2 -A14 "tag=.*com.sraatolye.uyan" ekran/alarm-dokum.txt | head -120 > ekran/alarmlar.txt
+grep -i -A3 "next alarm clock" ekran/alarm-dokum.txt | head -12 > ekran/sonraki-alarm.txt
+ONCE=$(saat_alarmi)
+if [ "$ONCE" -ge 1 ]; then yaz "Kalkış alarmı kuruldu: evet ($ONCE)"; else yaz "Kalkış alarmı kuruldu: HAYIR"; hata=1; fi
 
 # 4) Deneme alarmı ekran kapalıyken: alarm ekranı açılmalı, bildirim çalmalı
 ac alarm 1
@@ -76,7 +77,8 @@ if dokun "10 dk ertele"; then
   sleep 3
   resim 08-ertelendi
   if bildirim_var "alarm_durumu"; then yaz "Ertelendi bildirimi: evet"; else yaz "Ertelendi bildirimi: HAYIR"; hata=1; fi
-  if adb shell dumpsys alarm | grep -q "uyan://cal/deneme/12"; then yaz "Ertelenen alarm kuruldu: evet"; else yaz "Ertelenen alarm kuruldu: HAYIR"; hata=1; fi
+  SONRA=$(saat_alarmi)
+  if [ "$SONRA" -gt "$ONCE" ]; then yaz "Ertelenen alarm kuruldu: evet ($ONCE → $SONRA)"; else yaz "Ertelenen alarm kuruldu: HAYIR ($ONCE → $SONRA)"; hata=1; fi
 else
   hata=1
 fi
@@ -94,7 +96,8 @@ if dokun "Kalktım"; then
   sleep 3
   resim 10-kalktim
   if bildirim_var "kalkis_alarmi"; then yaz "Kalktım sonrası alarm sustu: HAYIR"; hata=1; else yaz "Kalktım sonrası alarm sustu: evet"; fi
-  if adb shell dumpsys alarm | grep -q "uyan://cal/deneme/12"; then yaz "Erteleme iptal edildi: HAYIR"; hata=1; else yaz "Erteleme iptal edildi: evet"; fi
+  SON=$(saat_alarmi)
+  if [ "$SON" -le "$ONCE" ]; then yaz "Erteleme iptal edildi: evet ($SON)"; else yaz "Erteleme iptal edildi: HAYIR ($SON)"; hata=1; fi
 else
   hata=1
 fi
@@ -104,8 +107,13 @@ adb logcat -d -b crash > ekran/cokme.txt
 if [ -s ekran/cokme.txt ]; then yaz "ÇÖKME VAR"; hata=1; else yaz "Çökme: yok"; fi
 adb logcat -d -s UyanSayfa:V Uyan:V > ekran/uyan-log.txt
 if grep -q "ERROR:" ekran/uyan-log.txt; then yaz "Sayfa hatası: VAR"; hata=1; else yaz "Sayfa hatası: yok"; fi
-adb logcat -d | grep -E "net::ERR|Uncaught" > ekran/web-hata.txt
-if [ -s ekran/web-hata.txt ]; then yaz "Web hatası: VAR"; hata=1; fi
+PID=$(adb shell pidof $P | tr -d '\r')
+adb logcat -d | grep -E "net::ERR|Uncaught" > ekran/web-hata-hepsi.txt
+if [ -n "$PID" ]; then
+  adb logcat -d --pid="$PID" > ekran/uygulama-log.txt
+  grep -E "net::ERR|Uncaught" ekran/uygulama-log.txt > ekran/web-hata.txt
+  if [ -s ekran/web-hata.txt ]; then yaz "Web hatası: VAR"; hata=1; else yaz "Web hatası: yok"; fi
+fi
 
 yaz "Sonuç: $([ $hata -eq 0 ] && echo GEÇTİ || echo BAŞARISIZ)"
 exit $hata

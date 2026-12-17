@@ -54,6 +54,8 @@ Yeni sürüm eskisinin üstüne kurulur; planın ve işaretlerin silinmez.
 `main` dalına her yüklemede GitHub APK'yı derler, Android emülatöründe dener ve geçerse **Releases** sayfasına koyar
 (Actions → Android APK). Emülatörün ekran görüntüleri ve özeti çalışmanın `emulator-ekran` paketindedir.
 Derleme ya da deneme hata verirse kaydı Issues'a yazılır. Paketler `keys/` klasöründeki deneme anahtarıyla imzalanır.
+Son paketin bir kopyası `apk` dalında, son emülatör denemesinin görüntüleri `deneme-ekran` dalında durur
+(bu iki dal her derlemede baştan yazılır; geçmiş tutmaz).
 
 Sürüm adı `app/build.gradle` içindeki `surumAdi` ile elle artırılır; aynı sürüm `index.html` içindeki `YENILIKLER` listesinin
 başına ve aşağıdaki Yenilikler'e yazılır. Sürüm kodu derleme sırasından gelir, böylece her paket bir öncekinin üstüne kurulur.

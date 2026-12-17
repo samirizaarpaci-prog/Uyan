@@ -102,6 +102,21 @@ jobs:
           name: emulator-ekran
           path: ekran/
 
+      # Görüntülerin bir kopyası "deneme-ekran" dalına da konur (her seferinde yalnızca son deneme kalır).
+      - name: Ekran görüntülerini deneme-ekran dalına koy
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p ekran && cd ekran
+          rm -f ui.xml
+          git init -q
+          git checkout -q --orphan deneme-ekran
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Emülatör denemesi #$GITHUB_RUN_NUMBER" || exit 0
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" deneme-ekran
+
       - name: Hata olursa kaydını bırak
         if: failure()
         env:
@@ -120,6 +135,20 @@ jobs:
         with:
           name: uyan-apk
           path: out
+
+      # Son paketin bir kopyası "apk" dalında durur (her seferinde yalnızca son paket kalır).
+      - name: Paketi apk dalına koy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ needs.derle.outputs.surum }}
+        run: |
+          mkdir paket && cp "out/Uyan-$V.apk" paket/ && cd paket
+          git init -q
+          git checkout -q --orphan apk
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Uyan $V (derleme $GITHUB_RUN_NUMBER)"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" apk
 
       - name: Sürüm sayfasına koy
         env:
